@@ -293,7 +293,7 @@ dependencies = [
 [[package]]
 name = "dcb-http-gateway"
 version = "0.1.0"
-source = "git+https://github.com/dcb-events/dcb-http-api?rev=a4a18093a8244ac38ea44044ad98faa9ad67d51f#a4a18093a8244ac38ea44044ad98faa9ad67d51f"
+source = "git+https://github.com/dcb-events/dcb-http-api?rev=a273d2316baae1f8c061a3d63ee70ba4a380d868#a273d2316baae1f8c061a3d63ee70ba4a380d868"
 dependencies = [
  "axum",
  "base64 0.23.1",
