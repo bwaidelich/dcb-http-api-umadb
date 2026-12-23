@@ -281,6 +281,20 @@ checksum = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
 name = "dcb-http-api-umadb"
 version = "0.1.0"
 dependencies = [
+ "clap",
+ "dcb-http-gateway",
+ "futures-util",
+ "tokio",
+ "umadb-client",
+ "umadb-dcb",
+ "uuid",
+]
+
+[[package]]
+name = "dcb-http-gateway"
+version = "0.1.0"
+source = "git+https://github.com/dcb-events/dcb-http-api?rev=a4a18093a8244ac38ea44044ad98faa9ad67d51f#a4a18093a8244ac38ea44044ad98faa9ad67d51f"
+dependencies = [
  "axum",
  "base64 0.23.1",
  "clap",
@@ -292,9 +306,6 @@ dependencies = [
  "tower-http",
  "tracing",
  "tracing-subscriber",
- "umadb-client",
- "umadb-dcb",
- "uuid",
 ]
 
 [[package]]
