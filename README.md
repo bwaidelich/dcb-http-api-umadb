@@ -74,4 +74,4 @@ cargo run -- --allow-append &
 node ../dcb-http-api/conformance/src/cli.js http://127.0.0.1:8080
 ```
 
-The CI does not run them yet, because the repository of the specification is private.
+The CI runs them against the Docker image, at the commit of the specification that `.github/workflows/ci.yml` names.
