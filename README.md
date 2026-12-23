@@ -75,3 +75,7 @@ node ../dcb-http-api/conformance/src/cli.js http://127.0.0.1:8080
 ```
 
 The CI runs them against the Docker image, at the commit of the specification that `.github/workflows/ci.yml` names.
+
+## Licence
+
+[MIT](LICENSE)
