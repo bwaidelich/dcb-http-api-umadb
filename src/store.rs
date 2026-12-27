@@ -69,7 +69,15 @@ impl UmaDb {
 
 impl EventStore for UmaDb {
     const NAME: &'static str = "UmaDB";
-    const CAPABILITIES: Capabilities = Capabilities { idempotent_append: true, read_backwards: true, subscribe: true };
+    const CAPABILITIES: Capabilities = Capabilities {
+        idempotent_append: true,
+        read_backwards: true,
+        subscribe: true,
+        event_id: true,
+        metadata: true,
+        content_type: true,
+        binary_data: true,
+    };
 
     async fn version(&self) -> Option<String> {
         self.client.get_server_info().await.ok().map(|info| info.version)

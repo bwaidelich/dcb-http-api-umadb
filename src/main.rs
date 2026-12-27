@@ -4,7 +4,7 @@ use std::process::ExitCode;
 use std::time::Duration;
 
 use clap::Parser;
-use dcb_http_gateway::ServerOptions;
+use dcb_http_gateway::{ServerOptions, Software};
 
 use store::{Connection, UmaDb};
 
@@ -35,7 +35,8 @@ struct Options {
 #[tokio::main]
 async fn main() -> ExitCode {
     let options = Options::parse();
-    dcb_http_gateway::run(options.server, async {
+    let gateway = Software { name: env!("CARGO_PKG_NAME"), version: env!("CARGO_PKG_VERSION") };
+    dcb_http_gateway::run(gateway, options.server, async {
         if let Some(path) = &options.umadb_ca {
             std::fs::File::open(path).map_err(|error| format!("cannot read {path}: {error}"))?;
         }
