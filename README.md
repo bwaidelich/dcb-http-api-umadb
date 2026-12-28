@@ -6,14 +6,16 @@ A gateway that offers the [DCB HTTP API](https://github.com/dcb-events/dcb-http-
 
 ## Quick start
 
-Building needs a Rust toolchain and `protoc`, the Protocol Buffers compiler. Start UmaDB, then the gateway:
+All you need is Docker. Start UmaDB, then the gateway:
 
 ```bash
-umadb --db-path ./data
-cargo run --release
+docker network create umadb
+docker run -d --name umadb --network umadb -v umadb-data:/data umadb/umadb
+docker run --rm --network umadb -p 127.0.0.1:8080:8080 \
+  -e DCB_HTTP_UMADB_URL=http://umadb:50051 ghcr.io/bwaidelich/dcb-http-api-umadb
 ```
 
-It listens on `http://127.0.0.1:8080` and expects UmaDB at `http://127.0.0.1:50051`.
+In a second terminal, read the latest events:
 
 ```bash
 curl http://127.0.0.1:8080/read \
@@ -21,7 +23,18 @@ curl http://127.0.0.1:8080/read \
   -d '{"backwards": true, "limit": 10}'
 ```
 
-By default the gateway only reads. `--allow-append` lets clients append events, too.
+By default the gateway only reads. `--allow-append` at the end of the command lets clients append events, too.
+
+### With a UmaDB that is already running
+
+If UmaDB listens on port 50051 of your machine, the gateway alone is enough:
+
+```bash
+docker run --rm -p 127.0.0.1:8080:8080 \
+  -e DCB_HTTP_UMADB_URL=http://host.docker.internal:50051 ghcr.io/bwaidelich/dcb-http-api-umadb
+```
+
+On Linux, add `--add-host host.docker.internal:host-gateway` before the name of the image, and let UmaDB listen on an address the container can reach.
 
 ## Options
 
@@ -54,18 +67,21 @@ While it listens on the loopback interface, it answers only requests whose `Host
 - **Pages:** 100 events by default and at most 1000, fewer if they are large.
 - **Tracking information** of UmaDB is not exposed.
 
-## Docker
+## Docker image
 
-Every [release](https://github.com/bwaidelich/dcb-http-api-umadb/releases) is published as an image for x86-64 and ARM:
+Every [release](https://github.com/bwaidelich/dcb-http-api-umadb/releases) is published as an image for x86-64 and ARM. The licences of everything in it are in `/usr/share/doc/dcb-http-api-umadb`.
+
+To build it yourself, run `docker build -t dcb-http-api-umadb .`.
+
+## Build from source
+
+This needs a Rust toolchain and `protoc`, the Protocol Buffers compiler:
 
 ```bash
-docker run --rm -p 127.0.0.1:8080:8080 \
-  -e DCB_HTTP_UMADB_URL=http://host.docker.internal:50051 ghcr.io/bwaidelich/dcb-http-api-umadb
+cargo run --release
 ```
 
-On Linux, add `--add-host host.docker.internal:host-gateway` and let UmaDB listen on an address the container can reach.
-
-To build it yourself, run `docker build -t dcb-http-api-umadb .`. The licences of everything in the image are in `/usr/share/doc/dcb-http-api-umadb`.
+The gateway then listens on `http://127.0.0.1:8080` and expects UmaDB at `http://127.0.0.1:50051`.
 
 ## Development
 
